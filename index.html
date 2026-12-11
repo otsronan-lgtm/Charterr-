@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHARTER | Official Earning Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(234, 179, 8, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(153, 27, 27, 0.15), transparent 45%),
+        #05070c;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .brand-font { font-family: 'Cinzel', serif; }
+    .gold-text {
+      background: linear-gradient(135deg, #fef08a 0%, #eab308 55%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      color: #07090e;
+      box-shadow: 0 4px 24px rgba(234, 179, 8, 0.25);
+      transition: all 0.2s ease;
+    }
+    .gold-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 30px rgba(234, 179, 8, 0.42);
+    }
+    .surface {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(9, 13, 22, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .surface-gold {
+      background: linear-gradient(180deg, rgba(24, 21, 12, 0.85) 0%, rgba(10, 12, 18, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+    }
+    .elite-card {
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      box-shadow: 0 0 35px rgba(16, 185, 129, 0.14);
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+  </style>
+</head>
+<body class="pb-20 selection:bg-yellow-400 selection:text-black">
+
+  <!-- ================= 1. ROLE ENTRY GATEWAY ================= -->
+  <div id="role-gateway" class="min-h-screen flex flex-col items-center justify-center px-4 py-12">
+    <div class="text-center max-w-lg mb-10">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-yellow-300 via-amber-500 to-emerald-600 flex items-center justify-center font-black text-black text-3xl shadow-xl">
+        C
+      </div>
+      <h1 class="brand-font text-4xl md:text-5xl font-black tracking-widest gold-text">CHARTER</h1>
+      <p class="text-[11px] text-emerald-400/90 tracking-[0.28em] uppercase mt-2 font-semibold">
+        Official Earning & Referral Network
+      </p>
+      <p class="text-xs text-gray-400 mt-3">Choose how you want to continue</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full">
+      <button onclick="enterUserMode()" class="text-left surface hover:border-emerald-400/50 rounded-2xl p-6 transition group">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Member Portal</span>
+          <span class="text-gray-500 group-hover:text-emerald-400 transition">&rarr;</span>
+        </div>
+        <h2 class="text-xl font-extrabold text-white">Normal People</h2>
+        <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+          Select earning packages, complete daily Hunts, build your team, and withdraw via EasyPaisa, JazzCash, or NayaPay.
+        </p>
+      </button>
+
+      <button onclick="openAdminGateModal()" class="text-left surface hover:border-yellow-400/50 rounded-2xl p-6 transition group">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-yellow-400">Restricted</span>
+          <span class="text-gray-500 group-hover:text-yellow-400 transition">&rarr;</span>
+        </div>
+        <h2 class="text-xl font-extrabold text-white">Admins</h2>
+        <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+          Verify deposit TIDs, approve or decline withdrawals, update broadcast notices, and manage EasyPaisa settings.
+        </p>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN CODE MODAL ================= -->
+  <div id="admin-code-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-gold max-w-sm w-full rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-yellow-400">Admin Verification</h3>
+        <button onclick="closeAdminGateModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-gray-400">Enter your secret access code to open the control panel.</p>
+      <input id="admin-secret-input" type="password" placeholder="Secret code"
+        class="w-full bg-black/60 border border-white/10 focus:border-yellow-400/60 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
+        onkeydown="if(event.key==='Enter') verifyAdminCode()" />
+      <p id="admin-code-error" class="hidden text-xs text-red-400 font-medium">Incorrect access code.</p>
+      <button onclick="verifyAdminCode()" class="w-full py-2.5 rounded-xl gold-btn font-extrabold text-xs uppercase tracking-wider">
+        Unlock Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= TOP NAVBAR & 3-DOT MENU ================= -->
+  <nav id="app-navbar" class="hidden sticky top-0 z-40 surface border-b border-white/10">
+    <!-- Live Payout Ticker -->
+    <div class="bg-emerald-950/60 border-b border-emerald-500/20 py-1.5 overflow-hidden text-[11px] text-emerald-300">
+      <div class="ticker-track gap-10 px-4">
+        <span>&#9889; Zeeshan A. withdrew 450 PKR via EasyPaisa</span>
+        <span>&#11088; Fatima K. activated Diamond Elite (2,500 PKR)</span>
+        <span>&#9889; Bilal M. earned 564 PKR referral commission</span>
+        <span>&#11088; Usman R. withdrew 1,100 PKR via NayaPay</span>
+        <span>&#9889; Hamza T. completed Daily Hunt (+5 PKR)</span>
+        <span>&#11088; Ayesha N. activated Gold Package (1,880 PKR)</span>
+        <span>&#9889; Zeeshan A. withdrew 450 PKR via EasyPaisa</span>
+        <span>&#11088; Fatima K. activated Diamond Elite (2,500 PKR)</span>
+        <span>&#9889; Bilal M. earned 564 PKR referral commission</span>
+        <span>&#11088; Usman R. withdrew 1,100 PKR via NayaPay</span>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-yellow-300 via-amber-500 to-emerald-600 flex items-center justify-center font-black text-black text-lg">
+          C
+        </div>
+        <div>
+          <span class="brand-font text-lg font-black tracking-wider gold-text">CHARTER</span>
+          <span id="role-subtitle" class="block text-[10px] text-gray-400 tracking-widest uppercase">Member Hub</span>
+        </div>
+      </div>
+
+      <!-- 3-Dot Menu -->
+      <div class="relative">
+        <button onclick="toggleMenu(event)" aria-label="Menu"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-200 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+
+        <div id="three-dot-menu"
+          class="hidden absolute right-0 mt-2 w-56 rounded-2xl surface border border-white/15 shadow-2xl py-1.5 z-50 text-xs">
+          <button onclick="copyRef(); closeMenu();"
+            class="w-full text-left px-4 py-2.5 text-gray-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Copy Referral Link</span>
+            <span class="text-yellow-400 text-[10px] font-bold">SHARE</span>
+          </button>
+          <button onclick="openCalcModal(); closeMenu();"
+            class="w-full text-left px-4 py-2.5 text-gray-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Earnings Calculator</span>
+            <span class="text-emerald-400 text-[10px] font-bold">TOOL</span>
+          </button>
+          <button onclick="openRulesModal(); closeMenu();"
+            class="w-full text-left px-4 py-2.5 text-gray-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Platform Rules</span>
+            <span class="text-gray-400 text-[10px]">INFO</span>
+          </button>
+          <button onclick="refreshUI(); closeMenu();"
+            class="w-full text-left px-4 py-2.5 text-gray-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Sync Status</span>
+            <span class="text-sky-400 text-[10px]">SYNC</span>
+          </button>
+
+          <div class="my-1 border-t border-white/10"></div>
+
+          <!-- Discreet small Change role at the end -->
+          <button onclick="exitToGateway(); closeMenu();"
+            class="w-full text-left px-4 py-2 text-[11px] text-gray-400 hover:text-yellow-400 hover:bg-white/5 transition">
+            Change role
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= 2. NORMAL USER DASHBOARD ================= -->
+  <main id="view-user" class="hidden max-w-6xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- Admin Broadcast Notice Banner -->
+    <div id="broadcast-bar" class="surface-gold rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded-md bg-yellow-400/20 text-yellow-300 text-[10px] font-extrabold uppercase">Notice</span>
+        <p id="broadcast-text" class="text-xs text-gray-200 font-medium">
+          Welcome to CHARTER! Complete your daily Hunt for +5 PKR and invite friends for up to 37% commission.
+        </p>
+      </div>
+    </div>
+
+    <!-- Clean Section Switcher Tabs (Separates features cleanly) -->
+    <div class="flex flex-wrap gap-2 bg-black/40 p-1.5 rounded-2xl border border-white/10 w-fit">
+      <button onclick="switchUserSection('overview')" id="utab-overview"
+        class="px-4 py-2 rounded-xl text-xs font-bold bg-yellow-400 text-black transition">
+        Overview
+      </button>
+      <button onclick="switchUserSection('packages')" id="utab-packages"
+        class="px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition">
+        Packages (4)
+      </button>
+      <button onclick="switchUserSection('hunt')" id="utab-hunt"
+        class="px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition flex items-center gap-1.5">
+        Hunt <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">+5 PKR</span>
+      </button>
+      <button onclick="switchUserSection('team')" id="utab-team"
+        class="px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition">
+        Team & Proofs
+      </button>
+    </div>
+
+    <!-- 8-Hour Approval Timer Banner (Visible whenever deposit is pending) -->
+    <div id="approval-banner"
+      class="hidden surface-gold rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-yellow-400/15 text-yellow-300">
+          Verification Active
+        </span>
+        <h3 class="text-base font-bold text-white mt-1.5">
+          Deposit Submitted — <span id="pending-pkg-label" class="text-yellow-400"></span>
+        </h3>
+        <p class="text-xs text-gray-400 mt-0.5">Account approves within 8 hours once payment is verified.</p>
+      </div>
+      <div class="bg-black/60 border border-yellow-400/30 rounded-xl px-5 py-3 text-center shrink-0">
+        <span class="block text-[10px] text-gray-400 uppercase">Window Left</span>
+        <span id="approval-timer" class="text-xl font-mono font-extrabold text-yellow-400">08:00:00</span>
+      </div>
+    </div>
+
+    <!-- ===== SUB-SECTION A: OVERVIEW ===== -->
+    <div id="usec-overview" class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Balance Card -->
+        <div class="surface rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] text-gray-400 uppercase tracking-wider">Available Balance</p>
+              <span id="vip-rank-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-gray-300">Starter</span>
+            </div>
+            <h2 class="text-3xl font-extrabold text-emerald-400 mt-1.5">
+              <span id="user-balance">0</span> <span class="text-xs font-semibold text-gray-400">PKR</span>
+            </h2>
+            <p class="text-[11px] text-gray-400 mt-1">Minimum withdrawal: <strong class="text-gray-200">100 PKR</strong></p>
+          </div>
+          <button onclick="openWithdrawModal()"
+            class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition">
+            Withdraw Funds
+          </button>
+        </div>
+
+        <!-- Active Membership Card -->
+        <div class="surface rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] text-gray-400 uppercase tracking-wider">Active Package</p>
+            <h2 id="active-pkg-name" class="text-xl font-extrabold text-yellow-400 mt-1.5">None Active</h2>
+            <p class="text-[11px] text-gray-400 mt-1">Package upgrades are locked after selection.</p>
+          </div>
+          <div class="mt-4">
+            <button id="daily-claim-btn" onclick="claimEliteBonus()"
+              class="hidden w-full py-2.5 rounded-xl gold-btn font-extrabold text-xs uppercase tracking-wider">
+              Claim Elite 5 PKR Bonus
+            </button>
+            <button id="go-pkg-btn" onclick="switchUserSection('packages')"
+              class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-yellow-300 transition">
+              View 4 Packages &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Referral Link Card -->
+        <div class="surface rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] text-gray-400 uppercase tracking-wider">Your Referral Link</p>
+            <div class="mt-2 flex items-center gap-2">
+              <input id="ref-link" type="text" readonly value="https://charter-earn.vercel.app/?ref=CHARTER850"
+                class="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs text-yellow-300 outline-none" />
+              <button onclick="copyRef()"
+                class="px-3 py-2 rounded-xl bg-yellow-400 text-black text-xs font-extrabold hover:bg-yellow-300 transition">
+                Copy
+              </button>
+            </div>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-3">
+            Referrals Approved: <strong id="approved-ref-count" class="text-white">0</strong> · Commission auto-credited on approval.
+          </p>
+        </div>
+      </div>
+
+      <!-- Recent Activity Log -->
+      <div class="surface rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300">Account Activity</h3>
+        <div id="user-history" class="space-y-2 text-xs text-gray-400">
+          <p>No activity recorded yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SUB-SECTION B: 4 PACKAGES ===== -->
+    <div id="usec-packages" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold">Select Your <span class="gold-text">Earning Package</span></h2>
+          <p class="text-xs text-gray-400">One-time selection — upgrades are permanently locked once activated.</p>
+        </div>
+        <span class="text-[11px] px-3 py-1 rounded-full bg-red-950/60 border border-red-500/30 text-red-300 font-semibold">
+          Non-Upgradeable Plan
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="packages-grid"></div>
+    </div>
+
+    <!-- ===== SUB-SECTION C: DAILY HUNT QUEST (5 PKR) ===== -->
+    <div id="usec-hunt" class="hidden">
+      <div class="surface-gold rounded-3xl p-8 max-w-xl mx-auto text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-3xl">
+          &#127919;
+        </div>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
+            Daily Side Quest
+          </span>
+          <h2 class="text-2xl font-extrabold text-white mt-2">Daily Charter Hunt</h2>
+          <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+            No boring videos or long tasks. Tap the Hunt button below once every day to instantly collect <strong class="text-yellow-400">5 PKR</strong> into your wallet!
+          </p>
+        </div>
+
+        <div class="bg-black/50 border border-white/10 rounded-2xl p-4 flex items-center justify-around text-xs">
+          <div>
+            <span class="block text-gray-400">Reward</span>
+            <strong class="text-lg text-emerald-400">+5 PKR</strong>
+          </div>
+          <div class="h-8 w-px bg-white/10"></div>
+          <div>
+            <span class="block text-gray-400">Hunt Streak</span>
+            <strong class="text-lg text-yellow-400"><span id="hunt-streak">0</span> Days</strong>
+          </div>
+          <div class="h-8 w-px bg-white/10"></div>
+          <div>
+            <span class="block text-gray-400">Status</span>
+            <strong id="hunt-status-label" class="text-sm text-white">Ready</strong>
+          </div>
+        </div>
+
+        <button id="hunt-action-btn" onclick="claimDailyHunt()"
+          class="w-full py-3.5 rounded-2xl gold-btn font-extrabold text-sm uppercase tracking-wider">
+          Hunt Now & Claim 5 PKR
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SUB-SECTION D: TEAM & WITHDRAWAL PROOFS ===== -->
+    <div id="usec-team" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Team / Referral Status -->
+      <div class="surface rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-yellow-400">Your Referral Network</h3>
+          <span class="text-[11px] text-gray-400">Auto-credited on approval</span>
+        </div>
+        <div id="team-list" class="space-y-2.5 text-xs text-gray-400">
+          <p>No referrals recorded yet. Share your link to start earning.</p>
+        </div>
+      </div>
+
+      <!-- Recent Payout Proofs -->
+      <div class="surface rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Recent Platform Payouts</h3>
+          <span class="text-[11px] text-emerald-300">Verified</span>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div class="bg-black/40 border border-white/5 rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-white">0312-XXXX419 · EasyPaisa</p>
+              <p class="text-[11px] text-gray-400">Approved under 8 hours</p>
+            </div>
+            <span class="font-extrabold text-emerald-400">650 PKR</span>
+          </div>
+          <div class="bg-black/40 border border-white/5 rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-white">0304-XXXX882 · JazzCash</p>
+              <p class="text-[11px] text-gray-400">Approved under 8 hours</p>
+            </div>
+            <span class="font-extrabold text-emerald-400">1,250 PKR</span>
+          </div>
+          <div class="bg-black/40 border border-white/5 rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-white">0335-XXXX104 · NayaPay</p>
+              <p class="text-[11px] text-gray-400">Approved under 8 hours</p>
+            </div>
+            <span class="font-extrabold text-emerald-400">320 PKR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= 3. ADMIN CONTROL PANEL (`ayan099`) ================= -->
+  <section id="view-owner" class="hidden max-w-6xl mx-auto px-4 pt-7 space-y-6">
+    <!-- Admin Top Overview -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="surface rounded-2xl p-4">
+        <p class="text-[11px] text-gray-400 uppercase">Pending Deposits</p>
+        <p id="admin-dep-count" class="text-2xl font-extrabold text-yellow-400 mt-1">0</p>
+      </div>
+      <div class="surface rounded-2xl p-4">
+        <p class="text-[11px] text-gray-400 uppercase">Pending Withdrawals</p>
+        <p id="admin-with-count" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="surface rounded-2xl p-4">
+        <p class="text-[11px] text-gray-400 uppercase">Total Approved In</p>
+        <p class="text-2xl font-extrabold text-white mt-1"><span id="admin-total-in">0</span> <span class="text-xs text-gray-400">PKR</span></p>
+      </div>
+      <div class="surface rounded-2xl p-4">
+        <p class="text-[11px] text-gray-400 uppercase">Total Paid Out</p>
+        <p class="text-2xl font-extrabold text-red-400 mt-1"><span id="admin-total-out">0</span> <span class="text-xs text-gray-400">PKR</span></p>
+      </div>
+    </div>
+
+    <!-- Admin Requests Columns -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="surface rounded-2xl p-5 space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Deposit & Package Requests</h3>
+        <div id="owner-pkg-requests" class="space-y-3">
+          <p class="text-xs text-gray-400">No deposit requests yet.</p>
+        </div>
+      </div>
+
+      <div class="surface rounded-2xl p-5 space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-yellow-400">Withdrawal Requests (Min 100 PKR)</h3>
+        <div id="owner-withdraw-requests" class="space-y-3">
+          <p class="text-xs text-gray-400">No withdrawal requests yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Live Settings (EasyPaisa Account + Broadcast Banner) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="surface-gold rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-yellow-400">Payment Receiver Settings</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">EasyPaisa Number</label>
+            <input id="admin-ep-number" type="text" value="03134758248"
+              class="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Account Title</label>
+            <input id="admin-ep-title" type="text" value="Ayesha Hameed"
+              class="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+        </div>
+        <button onclick="updateReceiverSettings()"
+          class="px-4 py-2 rounded-xl gold-btn text-xs font-extrabold uppercase tracking-wider">
+          Save Payment Account
+        </button>
+      </div>
+
+      <div class="surface rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Broadcast Notice to All Users</h3>
+        <input id="admin-notice-input" type="text"
+          placeholder="Write announcement for user dashboard..."
+          class="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+        <button onclick="updateBroadcast()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider transition">
+          Publish Notice
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAYMENT MODAL (NO PHOTO REQUIRED) ================= -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-gold max-w-md w-full rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-yellow-400">EasyPaisa Deposit</h3>
+        <button onclick="closePaymentModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-4 space-y-1">
+        <p class="text-[11px] text-emerald-300">Send exact amount to this EasyPaisa Account:</p>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <p id="display-ep-number" class="text-xl font-mono font-extrabold text-white tracking-wider">03134758248</p>
+          <button onclick="copyEPNumber()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-[11px] font-bold text-white">Copy</button>
+        </div>
+        <p class="text-xs text-gray-200">Account Name: <span id="display-ep-title" class="font-bold text-yellow-300">Ayesha Hameed</span></p>
+        <p class="text-xs font-bold text-white pt-1">Amount to Send: <span id="modal-price" class="text-yellow-400"></span> PKR</p>
+      </div>
+
+      <div>
+        <label class="block text-xs text-gray-300 mb-1">Your Sender Number or Transaction ID (TID) *</label>
+        <input id="payment-tid-input" type="text" placeholder="e.g. 0300XXXXXXX or TID 987654321"
+          class="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-yellow-400/60" />
+      </div>
+
+      <div>
+        <label class="block text-xs text-gray-300 mb-1">Referral Code (Optional)</label>
+        <input id="used-ref-input" type="text" placeholder="Enter referral code if invited"
+          class="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white outline-none focus:border-yellow-400/60" />
+      </div>
+
+      <button onclick="submitPayment()" class="w-full py-3 rounded-xl gold-btn font-extrabold text-xs uppercase tracking-wider">
+        Done & Submit
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= WITHDRAW MODAL (MIN 100 PKR) ================= -->
+  <div id="withdraw-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface max-w-md w-full rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-emerald-400">Withdraw Funds</h3>
+        <button onclick="closeWithdrawModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div>
+        <label class="block text-xs text-gray-300 mb-1">Payment Method</label>
+        <select id="withdraw-method" class="w-full bg-black/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+          <option value="EasyPaisa">EasyPaisa</option>
+          <option value="JazzCash">JazzCash</option>
+          <option value="NayaPay">NayaPay</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs text-gray-300 mb-1">Account Number</label>
+        <input id="withdraw-account" type="text" placeholder="03XXXXXXXXX"
+          class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+      </div>
+
+      <div>
+        <label class="block text-xs text-gray-300 mb-1">Amount (Minimum 100 PKR)</label>
+        <input id="withdraw-amount" type="number" min="100" placeholder="Min 100 PKR"
+          class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+      </div>
+
+      <p class="text-[11px] text-gray-400">Minimum withdrawal is 100 PKR. Processed under 8 hours after Admin approval.</p>
+      <button onclick="submitWithdraw()"
+        class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider transition">
+        Request Withdrawal
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= EARNINGS CALCULATOR MODAL ================= -->
+  <div id="calc-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-gold max-w-md w-full rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-yellow-400">Referral Earnings Calculator</h3>
+        <button onclick="closeCalcModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div>
+        <label class="block text-xs text-gray-300 mb-1">Your Package Commission</label>
+        <select id="calc-rate" onchange="calculateEarnings()" class="w-full bg-black/80 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+          <option value="15">Basic (15% Commission)</option>
+          <option value="25">Silver (25% Commission)</option>
+          <option value="30">Gold (30% Commission)</option>
+          <option value="37" selected>Diamond Elite (37% Commission)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-gray-300 mb-1">Invited Friends Count: <strong id="calc-invites-val" class="text-yellow-400">5</strong></label>
+        <input id="calc-invites" type="range" min="1" max="50" value="5" oninput="calculateEarnings()" class="w-full accent-yellow-400" />
+      </div>
+      <div class="bg-black/60 border border-emerald-500/30 rounded-xl p-4 text-center">
+        <p class="text-[11px] text-gray-400">Estimated Earnings (if friends join Gold 1,880 PKR)</p>
+        <p class="text-2xl font-black text-emerald-400 mt-1"><span id="calc-result">3,478</span> PKR</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RULES MODAL ================= -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface max-w-md w-full rounded-2xl p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-yellow-400">Platform Rules</h3>
+        <button onclick="closeRulesModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <ul class="text-xs text-gray-300 space-y-2 leading-relaxed list-disc pl-4">
+        <li>Send exact package amount to EasyPaisa <strong>03134758248 (Ayesha Hameed)</strong> and submit your TID/Sender number.</li>
+        <li>Deposits and withdrawals are verified within an <strong>8-hour window</strong>.</li>
+        <li>Once a package is active or pending, upgrading to another package is permanently locked.</li>
+        <li>Use the daily <strong>Hunt</strong> tab to collect +5 PKR every day.</li>
+        <li>Minimum withdrawal amount is <strong>100 PKR</strong> via EasyPaisa, JazzCash, or NayaPay.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_SECRET = "ayan099";
+
+    const PACKAGES = [
+      { id: 1, name: "Basic", price: 850, commission: 15, dailyBonus: 0, tag: "Starter" },
+      { id: 2, name: "Silver", price: 1550, commission: 25, dailyBonus: 0, tag: "Growth" },
+      { id: 3, name: "Gold", price: 1880, commission: 30, dailyBonus: 0, tag: "Popular" },
+      { id: 4, name: "Diamond Elite", price: 2500, commission: 37, dailyBonus: 5, tag: "Daily +5 PKR Bonus" }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('charter_v4_state')) || {
+      balance: 0,
+      activePackage: null,
+      pendingPackage: null,
+      lastEliteClaim: null,
+      lastHuntClaim: null,
+      huntStreak: 0,
+      approvedRefs: 0,
+      totalIn: 0,
+      totalOut: 0,
+      selectedPkgForModal: null,
+      epNumber: "03134758248",
+      epTitle: "Ayesha Hameed",
+      broadcast: "Welcome to CHARTER! Complete your daily Hunt for +5 PKR and invite friends for up to 37% commission.",
+      pkgRequests: [],
+      withdrawRequests: [],
+      history: []
+    };
+
+    function saveState() {
+      localStorage.setItem('charter_v4_state', JSON.stringify(state));
+      renderAll();
+    }
+
+    function refreshUI() {
+      state = JSON.parse(localStorage.getItem('charter_v4_state')) || state;
+      renderAll();
+    }
+
+    function celebrate() {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+      }
+    }
+
+    // 3-Dot Menu
+    function toggleMenu(e) {
+      e.stopPropagation();
+      document.getElementById('three-dot-menu').classList.toggle('hidden');
+    }
+    function closeMenu() {
+      document.getElementById('three-dot-menu').classList.add('hidden');
+    }
+    document.addEventListener('click', () => closeMenu());
+
+    // Role Navigation
+    function enterUserMode() {
+      document.getElementById('role-gateway').classList.add('hidden');
+      document.getElementById('app-navbar').classList.remove('hidden');
+      document.getElementById('view-user').classList.remove('hidden');
+      document.getElementById('view-owner').classList.add('hidden');
+      document.getElementById('role-subtitle').innerText = "Member Hub";
+      switchUserSection('overview');
+      renderAll();
+    }
+
+    function openAdminGateModal() {
+      document.getElementById('admin-secret-input').value = "";
+      document.getElementById('admin-code-error').classList.add('hidden');
+      document.getElementById('admin-code-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-secret-input').focus(), 50);
+    }
+    function closeAdminGateModal() {
+      document.getElementById('admin-code-modal').classList.add('hidden');
+    }
+
+    function verifyAdminCode() {
+      const val = document.getElementById('admin-secret-input').value.trim();
+      if (val === ADMIN_SECRET) {
+        closeAdminGateModal();
+        document.getElementById('role-gateway').classList.add('hidden');
+        document.getElementById('app-navbar').classList.remove('hidden');
+        document.getElementById('view-user').classList.add('hidden');
+        document.getElementById('view-owner').classList.remove('hidden');
+        document.getElementById('role-subtitle').innerText = "Owner Control";
+        renderAll();
+      } else {
+        document.getElementById('admin-code-error').classList.remove('hidden');
+      }
+    }
+
+    function exitToGateway() {
+      document.getElementById('app-navbar').classList.add('hidden');
+      document.getElementById('view-user').classList.add('hidden');
+      document.getElementById('view-owner').classList.add('hidden');
+      document.getElementById('role-gateway').classList.remove('hidden');
+    }
+
+    // Sub-section Switcher inside User Dashboard
+    function switchUserSection(sec) {
+      ['overview', 'packages', 'hunt', 'team'].forEach(name => {
+        document.getElementById(`usec-${name}`).classList.toggle('hidden', name !== sec);
+        const btn = document.getElementById(`utab-${name}`);
+        if (name === sec) {
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-yellow-400 text-black transition";
+        } else {
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition";
+        }
+      });
+    }
+
+    // Packages
+    function renderPackages() {
+      const grid = document.getElementById('packages-grid');
+      const locked = Boolean(state.activePackage || state.pendingPackage);
+
+      grid.innerHTML = PACKAGES.map(pkg => {
+        const isCurrent = state.activePackage && state.activePackage.id === pkg.id;
+        return `
+          <div class="surface rounded-2xl p-5 flex flex-col justify-between ${pkg.id === 4 ? 'elite-card' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                  pkg.id === 4 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-yellow-400/10 text-yellow-300'
+                }">${pkg.tag}</span>
+                <span class="text-[10px] text-gray-500">No Upgrade</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mt-3">${pkg.name}</h3>
+              <div class="mt-1.5 flex items-baseline gap-1">
+                <span class="text-2xl font-black text-yellow-400">${pkg.price}</span>
+                <span class="text-xs text-gray-400">PKR</span>
+              </div>
+              <ul class="mt-4 space-y-1.5 text-xs text-gray-300">
+                <li>• <strong class="text-emerald-400">${pkg.commission}%</strong> referral commission</li>
+                <li>• Daily Hunt (+5 PKR) access</li>
+                ${pkg.dailyBonus > 0
+                  ? `<li class="text-yellow-300 font-semibold">• Extra +${pkg.dailyBonus} PKR daily Elite claim</li>`
+                  : `<li class="text-gray-500">• Standard daily Hunt only</li>`}
+              </ul>
+            </div>
+            <button onclick="openPaymentModal(${pkg.id})" ${locked ? 'disabled' : ''}
+              class="mt-5 w-full py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider ${
+                isCurrent ? 'bg-emerald-600/80 text-white cursor-default' :
+                locked ? 'bg-white/5 text-gray-500 cursor-not-allowed' : 'gold-btn'
+              }">
+              ${isCurrent ? 'Active Plan' : locked ? 'Locked' : 'Select Package'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPaymentModal(pkgId) {
+      state.selectedPkgForModal = PACKAGES.find(p => p.id === pkgId);
+      document.getElementById('modal-price').innerText = state.selectedPkgForModal.price;
+      document.getElementById('display-ep-number').innerText = state.epNumber;
+      document.getElementById('display-ep-title').innerText = state.epTitle;
+      document.getElementById('payment-tid-input').value = "";
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+    function closePaymentModal() { document.getElementById('payment-modal').classList.add('hidden'); }
+
+    function copyEPNumber() {
+      navigator.clipboard.writeText(state.epNumber);
+      alert("EasyPaisa number copied: " + state.epNumber);
+    }
+
+    function submitPayment() {
+      const tid = document.getElementById('payment-tid-input').value.trim();
+      if (!tid) {
+        alert("Please enter your Sender Number or Transaction ID (TID).");
+        return;
+      }
+      // Duplicate TID protection
+      const duplicate = state.pkgRequests.some(r => r.tid.toLowerCase() === tid.toLowerCase());
+      if (duplicate) {
+        alert("This TID / Sender reference has already been submitted!");
+        return;
+      }
+
+      const pkg = state.selectedPkgForModal;
+      const req = {
+        id: Date.now(),
+        pkg,
+        tid,
+        refCode: document.getElementById('used-ref-input').value.trim() || "Direct",
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        expiresAt: Date.now() + 8 * 60 * 60 * 1000,
+        status: 'pending'
+      };
+      state.pendingPackage = req;
+      state.pkgRequests.unshift(req);
+      state.history.unshift(`Deposit submitted for ${pkg.name} (${pkg.price} PKR) · TID: ${tid}`);
+      closePaymentModal();
+      switchUserSection('overview');
+      saveState();
+    }
+
+    function approvePkg(id) {
+      const req = state.pkgRequests.find(r => r.id === id);
+      if (!req || req.status !== 'pending') return;
+      req.status = 'approved';
+      state.totalIn += req.pkg.price;
+      state.approvedRefs += 1;
+
+      if (state.pendingPackage && state.pendingPackage.id === id) {
+        state.activePackage = req.pkg;
+        state.pendingPackage = null;
+      }
+
+      const commissionEarned = Math.round((req.pkg.price * req.pkg.commission) / 100);
+      state.balance += commissionEarned;
+      state.history.unshift(`Approved ${req.pkg.name} · +${commissionEarned} PKR (${req.pkg.commission}% commission)`);
+      saveState();
+    }
+
+    function declinePkg(id) {
+      const req = state.pkgRequests.find(r => r.id === id);
+      if (!req || req.status !== 'pending') return;
+      req.status = 'declined';
+      if (state.pendingPackage && state.pendingPackage.id === id) {
+        state.pendingPackage = null;
+      }
+      state.history.unshift(`Declined deposit for ${req.pkg.name} · TID: ${req.tid}`);
+      saveState();
+    }
+
+    // Daily Hunt (5 PKR for everyone)
+    function claimDailyHunt() {
+      const today = new Date().toDateString();
+      if (state.lastHuntClaim === today) {
+        alert("You already completed today's Hunt! Come back tomorrow.");
+        return;
+      }
+      state.lastHuntClaim = today;
+      state.huntStreak += 1;
+      state.balance += 5;
+      state.history.unshift("Daily Hunt completed · +5 PKR added to wallet");
+      celebrate();
+      saveState();
+    }
+
+    // Extra Elite Daily 5 PKR Claim
+    function claimEliteBonus() {
+      if (!state.activePackage || state.activePackage.dailyBonus <= 0) return;
+      const today = new Date().toDateString();
+      if (state.lastEliteClaim === today) {
+        alert("Today's Elite 5 PKR bonus is already claimed!");
+        return;
+      }
+      state.lastEliteClaim = today;
+      state.balance += state.activePackage.dailyBonus;
+      state.history.unshift("Diamond Elite daily bonus claimed · +5 PKR");
+      celebrate();
+      saveState();
+    }
+
+    // Withdrawals (Minimum 100 PKR)
+    function openWithdrawModal() { document.getElementById('withdraw-modal').classList.remove('hidden'); }
+    function closeWithdrawModal() { document.getElementById('withdraw-modal').classList.add('hidden'); }
+
+    function submitWithdraw() {
+      const method = document.getElementById('withdraw-method').value;
+      const account = document.getElementById('withdraw-account').value.trim();
+      const amount = Number(document.getElementById('withdraw-amount').value);
+
+      if (!account) {
+        alert("Please enter your account number.");
+        return;
+      }
+      if (amount < 100) {
+        alert("Minimum withdrawal amount is 100 PKR!");
+        return;
+      }
+      if (amount > state.balance) {
+        alert("Insufficient balance!");
+        return;
+      }
+
+      state.balance -= amount;
+      state.withdrawRequests.unshift({
+        id: Date.now(),
+        method,
+        account,
+        amount,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        status: 'pending'
+      });
+      state.history.unshift(`Withdrawal requested: ${amount} PKR via ${method} (${account})`);
+      closeWithdrawModal();
+      saveState();
+    }
+
+    function approveWithdraw(id) {
+      const w = state.withdrawRequests.find(x => x.id === id);
+      if (!w || w.status !== 'pending') return;
+      w.status = 'approved';
+      state.totalOut += w.amount;
+      state.history.unshift(`Withdrawal approved & paid: ${w.amount} PKR via ${w.method}`);
+      saveState();
+    }
+
+    function declineWithdraw(id) {
+      const w = state.withdrawRequests.find(x => x.id === id);
+      if (!w || w.status !== 'pending') return;
+      w.status = 'declined';
+      state.balance += w.amount;
+      state.history.unshift(`Withdrawal declined & refunded: ${w.amount} PKR`);
+      saveState();
+    }
+
+    // Admin Settings Updates
+    function updateReceiverSettings() {
+      const num = document.getElementById('admin-ep-number').value.trim();
+      const title = document.getElementById('admin-ep-title').value.trim();
+      if (!num || !title) return;
+      state.epNumber = num;
+      state.epTitle = title;
+      saveState();
+      alert("EasyPaisa receiver details updated!");
+    }
+
+    function updateBroadcast() {
+      const msg = document.getElementById('admin-notice-input').value.trim();
+      if (!msg) return;
+      state.broadcast = msg;
+      document.getElementById('admin-notice-input').value = "";
+      saveState();
+      alert("Broadcast notice updated!");
+    }
+
+    // Calculator & Modals
+    function openCalcModal() { document.getElementById('calc-modal').classList.remove('hidden'); calculateEarnings(); }
+    function closeCalcModal() { document.getElementById('calc-modal').classList.add('hidden'); }
+    function calculateEarnings() {
+      const rate = Number(document.getElementById('calc-rate').value);
+      const count = Number(document.getElementById('calc-invites').value);
+      document.getElementById('calc-invites-val').innerText = count;
+      document.getElementById('calc-result').innerText = Math.round((1880 * rate / 100) * count).toLocaleString();
+    }
+
+    function openRulesModal() { document.getElementById('rules-modal').classList.remove('hidden'); }
+    function closeRulesModal() { document.getElementById('rules-modal').classList.add('hidden'); }
+
+    function copyRef() {
+      const el = document.getElementById('ref-link');
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert("Referral link copied!");
+    }
+
+    function renderAll() {
+      document.getElementById('user-balance').innerText = state.balance;
+      document.getElementById('broadcast-text').innerText = state.broadcast;
+      document.getElementById('approved-ref-count').innerText = state.approvedRefs;
+      document.getElementById('hunt-streak').innerText = state.huntStreak;
+
+      // VIP Rank Badge
+      const rankEl = document.getElementById('vip-rank-badge');
+      if (state.approvedRefs >= 10) rankEl.innerText = "Charter King";
+      else if (state.approvedRefs >= 5) rankEl.innerText = "Gold Leader";
+      else if (state.approvedRefs >= 1) rankEl.innerText = "Rising Earner";
+      else rankEl.innerText = "Starter";
+
+      // Active Package Display
+      document.getElementById('active-pkg-name').innerText = state.activePackage
+        ? `${state.activePackage.name} (${state.activePackage.commission}%)`
+        : "None Active";
+
+      const hasElite = state.activePackage && state.activePackage.dailyBonus > 0;
+      document.getElementById('daily-claim-btn').classList.toggle('hidden', !hasElite);
+      document.getElementById('go-pkg-btn').classList.toggle('hidden', hasElite);
+
+      // Hunt Button State
+      const today = new Date().toDateString();
+      const huntedToday = state.lastHuntClaim === today;
+      const huntBtn = document.getElementById('hunt-action-btn');
+      document.getElementById('hunt-status-label').innerText = huntedToday ? "Claimed Today" : "Ready";
+      huntBtn.disabled = huntedToday;
+      huntBtn.innerText = huntedToday ? "Hunt Claimed (Come Back Tomorrow)" : "Hunt Now & Claim 5 PKR";
+      if (huntedToday) {
+        huntBtn.className = "w-full py-3.5 rounded-2xl bg-white/10 text-gray-400 font-extrabold text-sm uppercase cursor-not-allowed";
+      } else {
+        huntBtn.className = "w-full py-3.5 rounded-2xl gold-btn font-extrabold text-sm uppercase tracking-wider";
+      }
+
+      // 8-Hour Timer Banner
+      const banner = document.getElementById('approval-banner');
+      if (state.pendingPackage) {
+        banner.classList.remove('hidden');
+        document.getElementById('pending-pkg-label').innerText = state.pendingPackage.pkg.name;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Admin Metrics & Inputs
+      document.getElementById('admin-dep-count').innerText = state.pkgRequests.filter(r => r.status === 'pending').length;
+      document.getElementById('admin-with-count').innerText = state.withdrawRequests.filter(w => w.status === 'pending').length;
+      document.getElementById('admin-total-in').innerText = state.totalIn;
+      document.getElementById('admin-total-out').innerText = state.totalOut;
+      document.getElementById('admin-ep-number').value = state.epNumber;
+      document.getElementById('admin-ep-title').value = state.epTitle;
+
+      // Admin Deposits List
+      document.getElementById('owner-pkg-requests').innerHTML = state.pkgRequests.length
+        ? state.pkgRequests.map(r => `
+          <div class="bg-black/50 border border-white/10 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-white">${r.pkg.name} · <span class="text-yellow-400">${r.pkg.price} PKR</span></p>
+              <p class="text-xs font-mono text-emerald-300 mt-0.5">TID/Sender: ${r.tid}</p>
+              <p class="text-[11px] text-gray-400">Ref: ${r.refCode} · ${r.time} · <span class="uppercase text-yellow-300">${r.status}</span></p>
+            </div>
+            ${r.status === 'pending' ? `
+              <div class="flex gap-2">
+                <button onclick="approvePkg(${r.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold">Approve</button>
+                <button onclick="declinePkg(${r.id})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold">Decline</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')
+        : '<p class="text-xs text-gray-400">No deposit requests yet.</p>';
+
+      // Admin Withdrawals List
+      document.getElementById('owner-withdraw-requests').innerHTML = state.withdrawRequests.length
+        ? state.withdrawRequests.map(w => `
+          <div class="bg-black/50 border border-white/10 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-emerald-400">${w.amount} PKR <span class="text-xs text-gray-300 font-normal">via ${w.method}</span></p>
+              <p class="text-xs font-mono text-gray-300">Account: ${w.account}</p>
+              <p class="text-[11px] text-gray-400">${w.time} · <span class="uppercase text-yellow-300">${w.status}</span></p>
+            </div>
+            ${w.status === 'pending' ? `
+              <div class="flex gap-2">
+                <button onclick="approveWithdraw(${w.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold">Approve</button>
+                <button onclick="declineWithdraw(${w.id})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold">Decline</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')
+        : '<p class="text-xs text-gray-400">No withdrawal requests yet.</p>';
+
+      // Team / Referral List
+      document.getElementById('team-list').innerHTML = state.pkgRequests.length
+        ? state.pkgRequests.map(r => `
+          <div class="bg-black/40 border border-white/5 rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-white">${r.pkg.name} Package (${r.pkg.price} PKR)</p>
+              <p class="text-[11px] text-gray-400">TID: ${r.tid} · ${r.time}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${
+              r.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' :
+              r.status === 'declined' ? 'bg-red-500/20 text-red-300' : 'bg-yellow-500/20 text-yellow-300'
+            }">${r.status}</span>
+          </div>
+        `).join('')
+        : '<p>No referrals recorded yet. Share your link to start earning.</p>';
+
+      // User Activity History
+      document.getElementById('user-history').innerHTML = state.history.length
+        ? state.history.map(h => `<div class="bg-black/40 border border-white/5 rounded-xl px-3.5 py-2 text-gray-300">${h}</div>`).join('')
+        : '<p>No activity recorded yet.</p>';
+
+      renderPackages();
+    }
+
+    setInterval(() => {
+      if (state.pendingPackage) {
+        const diff = Math.max(0, state.pendingPackage.expiresAt - Date.now());
+        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        document.getElementById('approval-timer').innerText = `${h}:${m}:${s}`;
+      }
+    }, 1000);
+
+    renderAll();
+  </script>
+</body>
+</html>
